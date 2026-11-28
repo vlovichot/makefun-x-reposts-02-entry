@@ -10,7 +10,15 @@ export const POSTS: string[] = [
 ];
 
 export function isValidPostUrl(url: string): boolean {
-  return /^https:\/\/(x\.com|twitter\.com)\/[A-Za-z0-9_]+\/status\/\d+$/.test(url);
+  // Require the exact path shape /<handle>/status/<numeric id>: a 1-15
+  // character handle, the literal "status" segment, and a purely numeric
+  // post id with nothing before or after it.
+  return /^https:\/\/(x\.com|twitter\.com)\/[A-Za-z0-9_]{1,15}\/status\/\d+$/.test(url);
+}
+
+export function postIdOf(url: string): string | null {
+  const match = /^https:\/\/(?:x\.com|twitter\.com)\/[A-Za-z0-9_]{1,15}\/status\/(\d+)$/.exec(url);
+  return match ? match[1] : null;
 }
 
 export function validatePosts(posts: string[]): string[] {
@@ -36,6 +44,9 @@ if (JSON.stringify(listed.posts) !== JSON.stringify(POSTS)) {
   process.exit(1);
 }
 console.log(`makefun-x-reposts-02: ${POSTS.length} posts`);
+for (const post of POSTS) {
+  console.log(`post id: ${postIdOf(post)}`);
+}
 
 mkdirSync(OUTPUT_DIR, { recursive: true });
 try {
