@@ -14,7 +14,12 @@ export function isValidPostUrl(url: string): boolean {
 }
 
 export function validatePosts(posts: string[]): string[] {
-  return posts.filter((p) => !isValidPostUrl(p));
+  const seen = new Set<string>();
+  return posts.filter((p) => {
+    if (!isValidPostUrl(p) || seen.has(p)) return true;
+    seen.add(p);
+    return false;
+  });
 }
 
 const BOT_DIR = process.env.MAKEFUN_BOT_DIR ?? '/bot';
