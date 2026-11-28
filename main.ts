@@ -6,7 +6,6 @@ import { join } from 'node:path';
 export const POSTS: string[] = [
   "https://x.com/sjwlowic/status/2125801898620178539",
   "https://x.com/sjwlowic/status/2125854134150856887",
-  "https://x.com/sjwlowic/status/2126217204085756112",
   "https://x.com/sjwlowic/status/2126548696435503248",
 ];
 
